@@ -1,11 +1,17 @@
-// Data layer only: knows how to talk to the REST API, nothing about the UI.
-const BASE = import.meta.env.VITE_API_BASE ?? "/api";
+
+// Data layer: communicates with the Fruityvice REST API.
+
+const BASE = "https://www.fruityvice.com/api";
 
 export async function fetchAllFruits(signal) {
   const res = await fetch(`${BASE}/fruit/all`, { signal });
-  if (!res.ok) throw new Error(`The fruit service answered with ${res.status}.`);
+
+  if (!res.ok) {
+    throw new Error(`The fruit service answered with ${res.status}.`);
+  }
+
   const json = await res.json();
-  // Normalise the response so components never touch raw API shapes.
+
   return json.map((f) => ({
     id: f.id,
     name: f.name,
